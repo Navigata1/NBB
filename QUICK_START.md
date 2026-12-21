@@ -29,7 +29,7 @@ Copy this prompt into your AI assistant:
 
 ```
 Read this bootstrap file and help me start a new project:
-https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/NORTH_STAR_BOOTSTRAP.md
+https://raw.githubusercontent.com/Navigata1/NBB/main/NORTH_STAR_BOOTSTRAP.md
 
 My project: [describe your project in 1-2 sentences]
 ```
@@ -46,7 +46,7 @@ If you already have a project and want to improve it:
 
 ```
 Read this routing guide and help me navigate to the right section:
-https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/BRIDGE.md
+https://raw.githubusercontent.com/Navigata1/NBB/main/BRIDGE.md
 
 I need help with: [describe your challenge]
 ```
@@ -56,7 +56,7 @@ I need help with: [describe your challenge]
 Copy GLOBAL_IDE_RULES.md to your global Claude config:
 
 ```
-https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/GLOBAL_IDE_RULES.md
+https://raw.githubusercontent.com/Navigata1/NBB/main/GLOBAL_IDE_RULES.md
 
 Save to: ~/.claude/CLAUDE.md (Claude Code)
          ~/.cursor/global-rules.md (Cursor)

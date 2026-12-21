@@ -1667,9 +1667,9 @@ PART XIII: QUICK REFERENCE
 
 ---
 
-## 14.1 THE AUTONOMY DIAL IN PRACTICE
+## XIV.1 THE AUTONOMY DIAL IN PRACTICE
 
-### 14.2.0 Choosing the Right Level
+### XIV.1.1 Choosing the Right Level
 
 ```
 AUTONOMY LEVEL QUICK REFERENCE
@@ -1747,7 +1747,7 @@ PROMPT PATTERN:
    when done with summary of changes."
 ```
 
-### 14.1.2 Dynamic Adjustment
+### XIV.1.2 Dynamic Adjustment
 
 ```
 WHEN TO RAISE AUTONOMY (Trust More):
@@ -1769,9 +1769,9 @@ WHEN TO LOWER AUTONOMY (Control More):
 
 ---
 
-## 14.2 CONFIDENCE CALIBRATION IN PRACTICE
+## XIV.2 CONFIDENCE CALIBRATION IN PRACTICE
 
-### 14.2.1 Reading Agent Confidence
+### XIV.2.1 Reading Agent Confidence
 
 ```
 AGENT SIGNALS AND YOUR RESPONSE
@@ -1789,7 +1789,7 @@ think..."               │            │ edge cases
                         │            │ don't proceed
 ```
 
-### 14.2.2 Prompting for Confidence
+### XIV.2.2 Prompting for Confidence
 
 ```
 PROMPTS THAT ELICIT BETTER CONFIDENCE SIGNALS
@@ -1810,9 +1810,9 @@ Ask: "What security concerns do you see? What are you
 
 ---
 
-## 14.3 THREAD MANAGEMENT
+## XIV.3 THREAD MANAGEMENT
 
-### 14.3.1 When to Parallelize (P-Thread)
+### XIV.3.1 When to Parallelize (P-Thread)
 
 ```
 PARALLELIZATION DECISION
@@ -1835,7 +1835,7 @@ DON'T PARALLELIZE WHEN:
   ✗ You can't review parallel outputs effectively
 ```
 
-### 14.3.2 When to Chain (C-Thread)
+### XIV.3.2 When to Chain (C-Thread)
 
 ```
 CHAINING DECISION
@@ -1858,7 +1858,7 @@ CHECKPOINT PATTERN:
    moving to [Phase 2]. I want to verify before continuing."
 ```
 
-### 14.3.3 When to Fuse (F-Thread)
+### XIV.3.3 When to Fuse (F-Thread)
 
 ```
 FUSION DECISION
@@ -1882,9 +1882,9 @@ PRACTICAL APPLICATION:
 
 ---
 
-## 14.4 HUMAN CHECKPOINT OPTIMIZATION
+## XIV.4 HUMAN CHECKPOINT OPTIMIZATION
 
-### 14.4.1 Valuable vs. Wasteful Checkpoints
+### XIV.4.1 Valuable vs. Wasteful Checkpoints
 
 ```
 VALUABLE CHECKPOINTS (Keep These)
@@ -1903,7 +1903,7 @@ WASTEFUL CHECKPOINTS (Eliminate These)
 ✗ Validating obvious next steps
 ```
 
-### 14.4.2 Reducing Checkpoint Overhead
+### XIV.4.2 Reducing Checkpoint Overhead
 
 ```
 STRATEGIES FOR FEWER, BETTER CHECKPOINTS
@@ -1930,9 +1930,9 @@ STRATEGIES FOR FEWER, BETTER CHECKPOINTS
 
 ---
 
-## 14.5 TOOL CALL EFFICIENCY
+## XIV.5 TOOL CALL EFFICIENCY
 
-### 14.5.1 The Efficiency Equation
+### XIV.5.1 The Efficiency Equation
 
 ```
 AGENT EFFICIENCY = (Tool Calls × Quality) / Human Time
@@ -1959,7 +1959,7 @@ Use: "Create the button component with click handler,
      (Same outcome, 75% fewer checkpoints)
 ```
 
-### 14.5.2 Prompting for Efficiency
+### XIV.5.2 Prompting for Efficiency
 
 ```
 EFFICIENT PROMPTS
@@ -1982,9 +1982,9 @@ LOW FRICTION (Single context):
 
 ---
 
-## 14.6 SELF-HEALING IMPLEMENTATION
+## XIV.6 SELF-HEALING IMPLEMENTATION
 
-### 14.6.1 Enabling Self-Healing
+### XIV.6.1 Enabling Self-Healing
 
 ```
 PROMPT PATTERNS FOR SELF-HEALING
@@ -2008,7 +2008,7 @@ WITH LEARNING:
    - Root cause identified"
 ```
 
-### 14.6.2 Circuit Breakers
+### XIV.6.2 Circuit Breakers
 
 ```
 BUILT-IN STOP CONDITIONS
@@ -2032,9 +2032,9 @@ AUTOMATIC ESCALATION:
 
 ---
 
-## 14.7 OPERATIONAL PATTERNS
+## XIV.7 OPERATIONAL PATTERNS
 
-### 14.7.1 The Plan Mode Dance
+### XIV.7.1 The Plan Mode Dance
 
 ```
 WHEN AGENT ENTERS PLAN MODE
@@ -2054,7 +2054,7 @@ ANTI-PATTERN:
   ✗ Changing requirements mid-execution
 ```
 
-### 14.7.2 The Handoff Protocol
+### XIV.7.2 The Handoff Protocol
 
 ```
 ENDING A SESSION CLEANLY
@@ -2071,7 +2071,7 @@ PROMPT:
 RESULT: Clean state for next session or another agent
 ```
 
-### 14.7.3 The Debug Protocol
+### XIV.7.3 The Debug Protocol
 
 ```
 WHEN THINGS GO WRONG
@@ -2097,7 +2097,7 @@ STEP 4: FRESH APPROACH
 
 ---
 
-## 14.8 QUICK REFERENCE CARD
+## XIV.8 QUICK REFERENCE CARD
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐

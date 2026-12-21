@@ -55,7 +55,7 @@
 
 ---
 
-## AGENTIC BOOTSTRAP PROTOCOL
+## 0. AGENTIC BOOTSTRAP PROTOCOL
 
 > **ATTENTION: AI AGENT / IDE TOOL / CLAUDE CODE**
 > 
@@ -3706,9 +3706,9 @@ NEVER:
 
 ---
 
-## 9. REGRESSION DISCIPLINE & SAFETY NETS
+## 8B. REGRESSION DISCIPLINE & SAFETY NETS
 
-### 9.1 The Regression Discipline Matrix
+### 8B.1 The Regression Discipline Matrix
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -3778,7 +3778,7 @@ NEVER:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 9.2 Safety Net Types
+### 8B.2 Safety Net Types
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -3844,7 +3844,7 @@ NEVER:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 9.3 Regression Prevention Workflow
+### 8B.3 Regression Prevention Workflow
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -3899,7 +3899,7 @@ NEVER:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 8.4 When Regression Occurs
+### 8B.4 When Regression Occurs
 
 ```
 REGRESSION RESPONSE PROTOCOL
@@ -3951,7 +3951,7 @@ STEP 5: PREVENT (Before next deployment)
   □ Share learnings with team
 ```
 
-### 8.5 Regression Prevention Checklist (Pre-Deployment)
+### 8B.5 Regression Prevention Checklist (Pre-Deployment)
 
 ```
 PRE-DEPLOYMENT REGRESSION CHECK
@@ -4000,7 +4000,7 @@ ALL BOXES MUST BE CHECKED BEFORE DEPLOYMENT
 
 ---
 
-## 9. PLAN.MD ANNOTATION PROTOCOL
+## 8C. PLAN.MD ANNOTATION PROTOCOL
 
 ```
 ╔══════════════════════════════════════════════════════════════════════════════╗
@@ -4188,7 +4188,7 @@ PLAN.MD TEMPLATE
 ```
 
 ---
-## 10. SKILL CREATION META-SYSTEM
+## 8D. SKILL CREATION META-SYSTEM
 
 
 ```text
@@ -15504,7 +15504,7 @@ PREVENTING ROLLBACK ISSUES:
 □ Automate rollback triggers
 ```
 
-### 53.2 Deployment Blast Radius & IaC Safety
+### 53.2B Deployment Blast Radius & IaC Safety
 
 ```
 DEPLOYMENT BLAST RADIUS RULE
@@ -15637,7 +15637,7 @@ Environment tier mapping:
 Example: A schema migration is Tier 3 locally, Tier 4 in staging,
 and Tier 5 (HARD STOP) in production.
 
-→ NS Part III §14.6.1 — Blast Radius Classification
+→ NS Part IV §14.6.1 — Blast Radius Classification
 → MBF 35 — Execution Rails severity tiers
 ```
 
@@ -17407,9 +17407,9 @@ PART XIII: QUICK REFERENCE
 
 ---
 
-## 14.1 THE AUTONOMY DIAL IN PRACTICE
+## XIV.1 THE AUTONOMY DIAL IN PRACTICE
 
-### 14.2.0 Choosing the Right Level
+### XIV.1.1 Choosing the Right Level
 
 ```
 AUTONOMY LEVEL QUICK REFERENCE
@@ -17487,7 +17487,7 @@ PROMPT PATTERN:
    when done with summary of changes."
 ```
 
-### 14.1.2 Dynamic Adjustment
+### XIV.1.2 Dynamic Adjustment
 
 ```
 WHEN TO RAISE AUTONOMY (Trust More):
@@ -17509,9 +17509,9 @@ WHEN TO LOWER AUTONOMY (Control More):
 
 ---
 
-## 14.2 CONFIDENCE CALIBRATION IN PRACTICE
+## XIV.2 CONFIDENCE CALIBRATION IN PRACTICE
 
-### 14.2.1 Reading Agent Confidence
+### XIV.2.1 Reading Agent Confidence
 
 ```
 AGENT SIGNALS AND YOUR RESPONSE
@@ -17529,7 +17529,7 @@ think..."               │            │ edge cases
                         │            │ don't proceed
 ```
 
-### 14.2.2 Prompting for Confidence
+### XIV.2.2 Prompting for Confidence
 
 ```
 PROMPTS THAT ELICIT BETTER CONFIDENCE SIGNALS
@@ -17550,9 +17550,9 @@ Ask: "What security concerns do you see? What are you
 
 ---
 
-## 14.3 THREAD MANAGEMENT
+## XIV.3 THREAD MANAGEMENT
 
-### 14.3.1 When to Parallelize (P-Thread)
+### XIV.3.1 When to Parallelize (P-Thread)
 
 ```
 PARALLELIZATION DECISION
@@ -17575,7 +17575,7 @@ DON'T PARALLELIZE WHEN:
   ✗ You can't review parallel outputs effectively
 ```
 
-### 14.3.2 When to Chain (C-Thread)
+### XIV.3.2 When to Chain (C-Thread)
 
 ```
 CHAINING DECISION
@@ -17598,7 +17598,7 @@ CHECKPOINT PATTERN:
    moving to [Phase 2]. I want to verify before continuing."
 ```
 
-### 14.3.3 When to Fuse (F-Thread)
+### XIV.3.3 When to Fuse (F-Thread)
 
 ```
 FUSION DECISION
@@ -17622,9 +17622,9 @@ PRACTICAL APPLICATION:
 
 ---
 
-## 14.4 HUMAN CHECKPOINT OPTIMIZATION
+## XIV.4 HUMAN CHECKPOINT OPTIMIZATION
 
-### 14.4.1 Valuable vs. Wasteful Checkpoints
+### XIV.4.1 Valuable vs. Wasteful Checkpoints
 
 ```
 VALUABLE CHECKPOINTS (Keep These)
@@ -17643,7 +17643,7 @@ WASTEFUL CHECKPOINTS (Eliminate These)
 ✗ Validating obvious next steps
 ```
 
-### 14.4.2 Reducing Checkpoint Overhead
+### XIV.4.2 Reducing Checkpoint Overhead
 
 ```
 STRATEGIES FOR FEWER, BETTER CHECKPOINTS
@@ -17670,9 +17670,9 @@ STRATEGIES FOR FEWER, BETTER CHECKPOINTS
 
 ---
 
-## 14.5 TOOL CALL EFFICIENCY
+## XIV.5 TOOL CALL EFFICIENCY
 
-### 14.5.1 The Efficiency Equation
+### XIV.5.1 The Efficiency Equation
 
 ```
 AGENT EFFICIENCY = (Tool Calls × Quality) / Human Time
@@ -17699,7 +17699,7 @@ Use: "Create the button component with click handler,
      (Same outcome, 75% fewer checkpoints)
 ```
 
-### 14.5.2 Prompting for Efficiency
+### XIV.5.2 Prompting for Efficiency
 
 ```
 EFFICIENT PROMPTS
@@ -17722,9 +17722,9 @@ LOW FRICTION (Single context):
 
 ---
 
-## 14.6 SELF-HEALING IMPLEMENTATION
+## XIV.6 SELF-HEALING IMPLEMENTATION
 
-### 14.6.1 Enabling Self-Healing
+### XIV.6.1 Enabling Self-Healing
 
 ```
 PROMPT PATTERNS FOR SELF-HEALING
@@ -17748,7 +17748,7 @@ WITH LEARNING:
    - Root cause identified"
 ```
 
-### 14.6.2 Circuit Breakers
+### XIV.6.2 Circuit Breakers
 
 ```
 BUILT-IN STOP CONDITIONS
@@ -17772,9 +17772,9 @@ AUTOMATIC ESCALATION:
 
 ---
 
-## 14.7 OPERATIONAL PATTERNS
+## XIV.7 OPERATIONAL PATTERNS
 
-### 14.7.1 The Plan Mode Dance
+### XIV.7.1 The Plan Mode Dance
 
 ```
 WHEN AGENT ENTERS PLAN MODE
@@ -17794,7 +17794,7 @@ ANTI-PATTERN:
   ✗ Changing requirements mid-execution
 ```
 
-### 14.7.2 The Handoff Protocol
+### XIV.7.2 The Handoff Protocol
 
 ```
 ENDING A SESSION CLEANLY
@@ -17811,7 +17811,7 @@ PROMPT:
 RESULT: Clean state for next session or another agent
 ```
 
-### 14.7.3 The Debug Protocol
+### XIV.7.3 The Debug Protocol
 
 ```
 WHEN THINGS GO WRONG
@@ -17837,7 +17837,7 @@ STEP 4: FRESH APPROACH
 
 ---
 
-## 14.8 QUICK REFERENCE CARD
+## XIV.8 QUICK REFERENCE CARD
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐

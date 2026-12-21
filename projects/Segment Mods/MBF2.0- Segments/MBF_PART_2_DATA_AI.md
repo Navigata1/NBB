@@ -1,10 +1,10 @@
 # MASTER BUILD FRAMEWORK v2.5 — SEGMENT 2 of 4
 ## MBF_PART_2_DATA_AI
-### Contents: Tier 3 (Cat 15-21) + Tier 4 (Cat 22-35)
+### Contents: Tier 3 (Cat 15-21) + Tier 4 (Cat 22-28) + Tier 5 (Cat 29-35, 57, 59, 62)
 ### Lines: 1114-2243 of original
 ---
 > **SEGMENT NAVIGATION:** This is a development segment. For full MBF, merge all 4 parts.
-> For BRIDGE routing: Categories 15-35 are in this segment.
+> For BRIDGE routing: Categories 15-35, 57, 59, 62 are in this segment.
 ---
 
 # TIER 3: DATA & PERSISTENCE
@@ -656,6 +656,11 @@ Feature engineering, feature stores, training data, experiment tracking.
 ### Cross-Category Dependencies
 - **→ Category 11** (GPU) — Model training
 - **→ Category 32** (Fine-tuning) — Training data
+
+---
+
+# TIER 5: AI SYSTEMS (CONTINUED)
+## *RAG, Autonomous Agents, Models & AI Safety*
 
 ---
 
