@@ -2093,7 +2093,7 @@ PREVENTING ROLLBACK ISSUES:
 □ Automate rollback triggers
 ```
 
-### 53.2 Deployment Blast Radius & IaC Safety
+### 53.2B Deployment Blast Radius & IaC Safety
 
 ```
 DEPLOYMENT BLAST RADIUS RULE
@@ -2226,7 +2226,7 @@ Environment tier mapping:
 Example: A schema migration is Tier 3 locally, Tier 4 in staging,
 and Tier 5 (HARD STOP) in production.
 
-→ NS Part III §14.6.1 — Blast Radius Classification
+→ NS Part IV §14.6.1 — Blast Radius Classification
 → MBF 35 — Execution Rails severity tiers
 ```
 

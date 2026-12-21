@@ -125,6 +125,7 @@ Model Recommendation Matrix (NS Framework)
 12. **Container Orchestration** — Docker, Kubernetes, microservices
 13. **Infrastructure as Code** — Terraform, Pulumi, CDK
 14. **Platform Engineering** — IDPs, golden paths, developer experience
+58. **AI-Native IDEs & Coding Agents** — Kiro, Zed, Cline, Cursor (v2.1+)
 
 ## Tier 3: Data & Persistence (Storage & Retrieval)
 15. **Relational Databases** — PostgreSQL, MySQL, migrations, ORMs
@@ -159,6 +160,9 @@ Model Recommendation Matrix (NS Framework)
 33. **Model Serving & Inference** — vLLM, TGI, quantization
 34. **LLM Routing & Orchestration** — Gateways, prompt management
 35. **AI Safety & Guardrails** — Content moderation, PII detection
+57. **Agent Orchestration Frameworks** — CrewAI, ADK, Strands (v2.1+)
+59. **Prompt Orchestration & Evaluation** — Vellum, PromptLayer (v2.1+)
+62. **Memory Infrastructure** — Mem0, Zep, Letta (v2.1+)
 
 ## Tier 6: Content Generation (Media at Scale)
 36. **Image Generation** — DALL-E, Flux, Midjourney, thumbnails
@@ -172,6 +176,8 @@ Model Recommendation Matrix (NS Framework)
 ## Tier 7: Automation & DevOps (Building & Deploying)
 43. **CI/CD Pipelines** — GitHub Actions, builds, releases
 44. **Workflow Orchestration** — DAGs, long-running processes
+    - 44A. **Kanban & Visual Task Management** — Linear, Notion, HITL checkpoints (v2.0+)
+    - 44B. **PromptOps** — Prompt versioning, A/B testing, rollback (v2.0+)
 45. **Browser & Web Automation** — Playwright, scraping, RPA
 46. **Testing & QA** — Unit, E2E, performance, security
 47. **Conversational & Voice** — Chatbots, voice assistants
@@ -186,6 +192,11 @@ Model Recommendation Matrix (NS Framework)
 54. **Analytics & Tracking** — PostHog, Amplitude, experimentation
 55. **Monitoring & Observability** — Metrics, logs, traces, alerts
 56. **Compliance & Legal** — GDPR, SOC 2, accessibility
+61. **Enterprise Agent Governance** — ServiceNow, Boomi, audit controls (v2.1+)
+
+## Appendix: Agent Capabilities & Life OS Extensions
+- 31B–31E. **Skills, Reasoning Loops, Prompt Patterns & Memory Architecture**
+- 60. **Life OS Agents** — OpenClaw, async dispatch (v2.1+)
 
 ---
 

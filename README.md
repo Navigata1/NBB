@@ -2,7 +2,8 @@
 
 ## The portable, low-bloat edition of the North Star AI-native development framework
 
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Core & Tooling License: MIT](https://img.shields.io/badge/Core%20%26%20Tooling-MIT-yellow.svg)](./LICENSE-CORE)
+[![Blueprint & MBF License: CC BY-NC-SA 4.0](https://img.shields.io/badge/Blueprint%20%26%20MBF-CC%20BY--NC--SA%204.0-lightgrey.svg)](./LICENSE)
 [![Blueprint](https://img.shields.io/badge/Blueprint-v6.5-blue.svg)]()
 [![MBF](https://img.shields.io/badge/MBF-v2.5-green.svg)]()
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-portable-orange.svg)]()
@@ -11,7 +12,7 @@
 
 **NBB** is North Star v1, re-architected for the mid-2026 agentic landscape:
 - **Portable** — drop it into Claude Code/Desktop/Cowork, Codex, Cursor, Antigravity, or any harness, from ONE source of truth.
-- **Low-bloat** — the always-resident surface is ~2,000 tokens; the rest loads on demand. (The full framework is ~258k tokens — it does not even fit in a 200k window, so lazy-loading is mandatory, not optional.)
+- **Low-bloat** — the always-resident surface is ~2,100 tokens; the rest loads on demand. (The full framework is ~272k tokens — it does not even fit in a 200k window, so lazy-loading is mandatory, not optional.)
 - **Governed & secured by default** — cost caps, action log, HITL gates, least privilege, secrets isolation, prompt-injection refusal.
 
 ---
@@ -22,7 +23,7 @@
 |-----|----------|------|
 | **Portable core** (`CLAUDE.md` / `AGENTS.md` / `SKILL.md`) | the always-resident contract + router | ~2k tokens |
 | **North Star Blueprint v6.5** | **HOW** to build — methodology, 14 Parts / 59 Sections | ~190k tokens (load per-Part) |
-| **Master Build Framework v2.5** | **WHAT** to build with — 62 technology categories | ~40k tokens |
+| **Master Build Framework v2.5** | **WHAT** to build with — 62 technology categories (8 Tiers) | ~54k tokens |
 | **BRIDGE.md** | **NAVIGATE** — full routing tables | ~13k tokens |
 
 Mnemonic: **NS = HOW · MBF = WHAT · BRIDGE = NAVIGATE.**
@@ -120,16 +121,16 @@ https://raw.githubusercontent.com/Navigata1/NBB/main/master-build-framework/MAST
 
 ## License
 
-Licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0
-International** (CC BY-NC-SA 4.0).
+This repository uses an explicit **dual-license split** (resolving ADR-001) so commercial and open-source projects can embed NBB's portable core and governance tooling cleanly without NonCommercial or ShareAlike encumberment:
 
-- Share — copy and redistribute
-- Adapt — remix, transform, build upon
-- Attribution required · NonCommercial only · ShareAlike
+| Scope | License | Files Covered |
+|-------|---------|---------------|
+| **Embeddable Core, Governance & Tooling** | **[MIT](./LICENSE-CORE)** | `bootstrap/NBB_CORE.md`, `bootstrap/context-budget.json`, generated `CLAUDE.md`, `AGENTS.md`, `SKILL.md`, `dist/NBB_BOOTSTRAP.md`, `HARD_STOPS.md`, `docs/governance/`, `scripts/`, `.claude/settings.json`, `.claude/hooks/`, `examples/.claude/`, `packs/*.json`, `.github/workflows/` |
+| **Long-Form Narrative Books** | **[CC BY-NC-SA 4.0](./LICENSE)** | `north-star-blueprint/` (and segments), `master-build-framework/` (and segments), `BRIDGE.md`, `NORTH_STAR_BOOTSTRAP.md`, `GLOBAL_IDE_RULES.md` |
 
-"North Star Build" and "North Star Framework" are trademarks. The `design-taste`
-skill adapts `leonxlnx/taste-skill`; other skills credit their upstreams in their
-front-matter. For commercial licensing, contact the repository owner.
+Commercial projects embedding NBB core (directly or compiled via `Navigata1/NBCLI`) inherit the **MIT License** (`LICENSE-CORE`).
+
+"North Star Build" and "North Star Framework" are trademarks. Third-party skills keep their upstream licenses (see `THIRD_PARTY_NOTICES.md`). For commercial licensing of the long-form Blueprint & MBF narrative books, contact the repository owner.
 
 <p align="center"><strong>Build something remarkable.</strong><br>
 <em>Created by @NavigatingTruth</em></p>

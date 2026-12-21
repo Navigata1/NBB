@@ -87,7 +87,7 @@ render_skill() {
 ---
 name: north-star
 description: AI-native software-development methodology (North Star / NBB). Use to bootstrap a new project, classify its tier, choose architecture/stack/tools, enforce quality gates, and route to the Blueprint (HOW), Master Build Framework (WHAT), or BRIDGE (navigate). Applies the safety floor (hard stops, blast-radius tiers, least-privilege permissions) and the load-balancing/tokenomics rules. Portable across Claude Code/Desktop, Codex, Cursor, and Antigravity. Do NOT use for unrelated one-off code edits that need no methodology.
-license: CC BY-NC-SA-4.0
+license: MIT
 metadata:
   source: bootstrap/NBB_CORE.md
   sha256: $SHA8

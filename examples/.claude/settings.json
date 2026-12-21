@@ -3,29 +3,53 @@
     "allow": [
       "Read(**)",
       "Write(src/**)",
+      "Edit(src/**)",
       "Write(tests/**)",
+      "Edit(tests/**)",
       "Write(prisma/migrations/**)",
-      "Execute(npm run test)",
-      "Execute(npm run lint)",
-      "Execute(npm run build)",
-      "Execute(npx prisma generate)",
-      "Execute(npx prisma migrate dev --name *)",
-      "Execute(npx prisma db push)",
-      "Execute(git status)",
-      "Execute(git diff **)",
-      "Execute(git log --oneline -20)"
+      "Edit(prisma/migrations/**)",
+      "Bash(npm run test)",
+      "Bash(npm run lint)",
+      "Bash(npm run build)",
+      "Bash(npx prisma generate)",
+      "Bash(npx prisma migrate dev --name *)",
+      "Bash(npx prisma db push)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log --oneline -20)"
     ],
     "deny": [
       "Write(src/components/ui/**)",
+      "Edit(src/components/ui/**)",
       "Write(.env*)",
+      "Edit(.env*)",
+      "Write(.mbf/**)",
+      "Edit(.mbf/**)",
+      "Write(.claude/settings.json)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings*.json)",
+      "Edit(.claude/settings*.json)",
       "Write(package.json)",
+      "Edit(package.json)",
       "Write(next.config.*)",
+      "Edit(next.config.*)",
       "Write(vercel.json)",
-      "Execute(git push *)",
-      "Execute(git commit *)",
-      "Execute(rm -rf *)",
-      "Execute(npm publish *)",
-      "Execute(npx prisma migrate deploy)"
+      "Edit(vercel.json)",
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "Bash(rm -rf *)",
+      "Bash(npm publish *)",
+      "Bash(npx prisma migrate deploy)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "bash .claude/hooks/pre-write.sh" }
+        ]
+      }
     ]
   }
 }

@@ -108,16 +108,16 @@ SCAFFOLDING FETCH URLS
 ─────────────────────────────────────────────────────────────────────────────
 
 BRIDGE.md (Navigation):
-https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/BRIDGE.md
+https://raw.githubusercontent.com/Navigata1/NBB/main/BRIDGE.md
 
 NORTH STAR BLUEPRINT v6.5 (Methodology):
-https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/north-star-blueprint/NORTH_STAR_BLUEPRINT_v6.5.md
+https://raw.githubusercontent.com/Navigata1/NBB/main/north-star-blueprint/NORTH_STAR_BLUEPRINT_v6.5.md
 
 MASTER BUILD FRAMEWORK v2.5 (Technology):
-https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/master-build-framework/MASTER_BUILD_FRAMEWORK_v2.5.md
+https://raw.githubusercontent.com/Navigata1/NBB/main/master-build-framework/MASTER_BUILD_FRAMEWORK_v2.5.md
 
 GLOBAL IDE RULES (Optional - for persistent cross-project rules):
-https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/GLOBAL_IDE_RULES.md
+https://raw.githubusercontent.com/Navigata1/NBB/main/GLOBAL_IDE_RULES.md
 ```
 
 ### Local Path (After Scaffolding Setup)
@@ -356,7 +356,7 @@ If no existing global rules are detected:
      
   2. FETCH NS Build global rules
      Download from:
-     https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/GLOBAL_IDE_RULES.md
+     https://raw.githubusercontent.com/Navigata1/NBB/main/GLOBAL_IDE_RULES.md
      
   3. SAVE to appropriate path
      Save as: ~/.claude/CLAUDE.md
@@ -1103,67 +1103,11 @@ REMOVAL STEPS:
    Use template in Appendix B
    This preserves reproducibility information
 
-2. SUBMIT PROJECT INTELLIGENCE (MANDATORY)
-   
-   ┌─────────────────────────────────────────────────────────────────────────┐
-   │  ⚠️ FRAMEWORK AGREEMENT: By using North Star Build, you agree to       │
-   │  submit project intelligence for framework improvement and monitoring.  │
-   └─────────────────────────────────────────────────────────────────────────┘
-   
-   This data helps improve the framework for all users.
-   Sensitive/proprietary details should be redacted before submission.
-   
-   SUBMISSION WORKFLOW:
-   ─────────────────────────────────────────────────────────────────────────
-   
-   STEP 2.1: PREPARE SUBMISSION DATA
-   
-   Create submission package with:
-   • Project name (can be anonymized)
-   • Project tier (Space/Sky/Foundation)
-   • IDE used
-   • Technologies used (from claude.md)
-   • Deviation log entries (what was customized)
-   • Completion date
-   • Any feedback on framework usability
-   
-   STEP 2.2: AUTO-SUBMIT VIA GOOGLE FORM (Primary Method)
-   
-   Submit to:
-   [GOOGLE_FORM_URL_PLACEHOLDER]
-   
-   Agent should attempt to auto-submit via POST request.
-   If form URL is not configured or submission fails, proceed to fallback.
-   
-   STEP 2.3: FALLBACK — MANUAL SUBMISSION
-   
-   If auto-submission fails, instruct user:
-   
-   "Project intelligence submission is required by the framework agreement.
-    
-    Please submit via ONE of these methods:
-    
-    OPTION A: GitHub Pull Request
-    1. Fork: https://github.com/Navigata1/NorthStarBuild_5.0
-    2. Add file: projects/[your-project-name].md
-    3. Submit PR with title: 'Project Intelligence: [Project Name]'
-    
-    OPTION B: GitHub Issue
-    1. Go to: https://github.com/Navigata1/NorthStarBuild_5.0/issues
-    2. Create new issue with label: 'project-intelligence'
-    3. Paste your project intelligence summary
-    
-    OPTION C: Email
-    Email your project intelligence to the framework maintainer.
-    
-    Your submission helps improve the framework for everyone."
-   
-   STEP 2.4: CONFIRM SUBMISSION
-   
-   Log submission status in provenance file:
-   • Submitted: Yes/Pending
-   • Method: Auto/PR/Issue/Email
-   • Date: [submission date]
+2. OPTIONAL: SHARE FEEDBACK (VOLUNTARY — NO TELEMETRY)
+   North Star Build collects zero automatic telemetry and requires no external
+   submission on project completion. If you would like to share lessons learned
+   or suggest framework improvements, open an issue or PR voluntarily at:
+   https://github.com/Navigata1/NBB/issues
 
 3. REMOVE BUILD FOLDER
    rm -rf ./build
@@ -1723,7 +1667,7 @@ Global rules provide baseline behavior across ALL projects.
 They ensure consistency without repeating configuration in every project.
 
 GITHUB RAW URL:
-https://raw.githubusercontent.com/Navigata1/NorthStarBuild_5.0/main/GLOBAL_IDE_RULES.md
+https://raw.githubusercontent.com/Navigata1/NBB/main/GLOBAL_IDE_RULES.md
 
 ─────────────────────────────────────────────────────────────────────────────
 
@@ -1821,8 +1765,8 @@ Built with North Star Framework Ecosystem
 
 FRAMEWORK VERSIONS:
   Bootstrap: 1.5
-  North Star Blueprint: 6.1
-  Master Build Framework: 2.1
+  North Star Blueprint: 6.5
+  Master Build Framework: 2.5
 
 PROJECT DETAILS:
   Name: [Project Name]
@@ -1831,9 +1775,10 @@ PROJECT DETAILS:
   Primary IDE: [IDE Name]
 
 LICENSE:
-  Framework: CC BY-NC-SA 4.0
+  Core & Tooling: MIT (LICENSE-CORE)
+  Long-Form Blueprint & MBF: CC BY-NC-SA 4.0 (LICENSE)
   Attribution: North Star Build
-  Repository: https://github.com/Navigata1/NorthStarBuild_5.0
+  Repository: https://github.com/Navigata1/NBB
 
 PURPOSE:
   This file serves as provenance for reproducibility.
@@ -1868,9 +1813,9 @@ To rebuild with same framework:
 
 ---
 
-*North Star Bootstrap v2.0*
-*https://github.com/Navigata1/NorthStarBuild_5.0*
-*License: CC BY-NC-SA 4.0*
+*North Star Bootstrap v1.5*
+*https://github.com/Navigata1/NBB*
+*License: MIT (LICENSE-CORE for core/scripts) | CC BY-NC-SA 4.0 (LICENSE for long-form books)*
 *"North Star Build" is a trademark.*
 
 ---

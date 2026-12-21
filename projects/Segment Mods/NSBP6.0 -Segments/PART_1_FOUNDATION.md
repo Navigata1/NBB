@@ -63,7 +63,7 @@
 
 ---
 
-## AGENTIC BOOTSTRAP PROTOCOL
+## 0. AGENTIC BOOTSTRAP PROTOCOL
 
 > **ATTENTION: AI AGENT / IDE TOOL / CLAUDE CODE**
 > 
@@ -3714,9 +3714,9 @@ NEVER:
 
 ---
 
-## 9. REGRESSION DISCIPLINE & SAFETY NETS
+## 8B. REGRESSION DISCIPLINE & SAFETY NETS
 
-### 9.1 The Regression Discipline Matrix
+### 8B.1 The Regression Discipline Matrix
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -3786,7 +3786,7 @@ NEVER:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 9.2 Safety Net Types
+### 8B.2 Safety Net Types
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -3852,7 +3852,7 @@ NEVER:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 9.3 Regression Prevention Workflow
+### 8B.3 Regression Prevention Workflow
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -3907,7 +3907,7 @@ NEVER:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 8.4 When Regression Occurs
+### 8B.4 When Regression Occurs
 
 ```
 REGRESSION RESPONSE PROTOCOL
@@ -3959,7 +3959,7 @@ STEP 5: PREVENT (Before next deployment)
   □ Share learnings with team
 ```
 
-### 8.5 Regression Prevention Checklist (Pre-Deployment)
+### 8B.5 Regression Prevention Checklist (Pre-Deployment)
 
 ```
 PRE-DEPLOYMENT REGRESSION CHECK
@@ -4008,7 +4008,7 @@ ALL BOXES MUST BE CHECKED BEFORE DEPLOYMENT
 
 ---
 
-## 9. PLAN.MD ANNOTATION PROTOCOL
+## 8C. PLAN.MD ANNOTATION PROTOCOL
 
 ```
 ╔══════════════════════════════════════════════════════════════════════════════╗
@@ -4196,7 +4196,7 @@ PLAN.MD TEMPLATE
 ```
 
 ---
-## 10. SKILL CREATION META-SYSTEM
+## 8D. SKILL CREATION META-SYSTEM
 
 
 ```text
