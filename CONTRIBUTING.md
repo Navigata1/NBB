@@ -187,7 +187,16 @@ Bootstrap is the entry point. When contributing:
 
 ### BRIDGE
 
-BRIDGE handles routing. When contributing:
+Edit the root `BRIDGE.md` first. After reviewing any changes in the development copy,
+keep the navigation text identical in both locations. Leave archived originals alone.
+
+```sh
+cp BRIDGE.md "projects/Segment Mods/BRIDGE.md"
+python3 scripts/check_cross_refs.py
+python3 scripts/test_feature_routes.py
+```
+
+When contributing:
 
 - Ensure routes map to correct sections/categories
 - Test routing with real queries

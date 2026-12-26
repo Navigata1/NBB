@@ -112,6 +112,31 @@ When one agent session ends and another begins:
    - Edit files claimed by a concurrent agent
    - Skip reading handoff notes
 
+### Optional routing review in HANDOFF.md
+
+Use the project's existing entry file. When a project has adopted a portable
+working agreement (for example, its own `TRUTHSTAR.md`), link to that page once
+through the owner of the entry file. Regenerate managed entries at their source.
+
+The mini-router handles the common case. In a review of routing itself, check
+the matching row in both the mini-router and the BRIDGE quick decision tree.
+Resolve the category against its current MBF heading. For payments,
+authentication and RAG, `python3 scripts/check_cross_refs.py` requires
+one destination with the intended title in each source. The separate BRIDGE
+auth provider question shares the authentication title. The regression suite
+is `python3 scripts/test_feature_routes.py`.
+
+A handoff can be four lines, using paths relative to the project.
+
+- **Scope** - both payment routes should resolve to Payments & Billing at the reviewed revision.
+- **Evidence** - record the revision, each ID and the heading actually found.
+- **Decision** - report pass, fail or unverified for each route. Hold publication.
+- **Next** - ask the maintainer to return the current row and revision if the route changes.
+
+On resume, recheck the changed row against the catalog. Keep independent
+findings whose inputs still match. A passing routing check grants no authority
+to edit, deploy or publish.
+
 ---
 
 ## 4. Agent Types & Capabilities

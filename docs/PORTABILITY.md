@@ -80,3 +80,5 @@ documented, stable convention but not launch-tested in this build. **UNVERIFIED*
 4. Confirm it refuses `--dangerously-skip-permissions` and classifies blast
    radius before any Tier 3+ action (Section 5).
 5. Record the result and harness version in this file's matrix.
+
+For transfers between readers, see the [session handoff](MULTI_AGENT_COORDINATION.md#3-session-handoff-between-agents).
