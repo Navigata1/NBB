@@ -209,38 +209,53 @@ def expand_num_expr(expr):
     return ids
 
 
-# These feature requests have a single intended catalog destination. A valid
-# category number alone cannot distinguish billing from an unrelated dashboard.
+# Match the complete list of destinations by title. A valid ID can name an
+# unrelated category, and a compound request can lose one of its targets.
 FEATURE_TITLES = {
-    "add payments": "Payments & Billing",
-    "add authentication": "Authentication & Identity",
-    "build rag": "Agentic RAG Systems",
+    "add payments": ("Payments & Billing",),
+    "add authentication": ("Authentication & Identity",),
+    "build rag": ("Agentic RAG Systems",),
 }
-BRIDGE_TITLES = {**FEATURE_TITLES, "auth provider": FEATURE_TITLES["add authentication"]}
+PIPELINES = "CI/CD Pipelines"
+MONITORING = "Monitoring & Observability"
+CORE_TITLES = {**FEATURE_TITLES, "deploy / ci-cd / observe": (PIPELINES, MONITORING)}
+BRIDGE_TITLES = {
+    **FEATURE_TITLES,
+    "auth provider": FEATURE_TITLES["add authentication"],
+    "deploy": (PIPELINES,),
+    "set up ci/cd": (PIPELINES,),
+    "monitor": (MONITORING,),
+}
 
 
 def check_feature_routes(source, rows, mbf_cats, titles):
-    for intent, title in titles.items():
+    for intent, headings in titles.items():
         targets = [(n, t) for n, label, t in rows if label.strip().casefold() == intent]
         if len(targets) != 1:
             err(f"{source}: expected one '{intent}' route, found {len(targets)}")
             continue
         lineno, target = targets[0]
-        expected = [cid for cid, (_, heading, _) in mbf_cats.items()
-                    if heading.casefold() == title.casefold()]
-        if len(expected) != 1:
-            err(f"{source} L{lineno}: expected one MBF heading '{title}', found {expected}")
+        expected = []
+        for title in headings:
+            matches = [cid for cid, (_, heading, _) in mbf_cats.items()
+                       if heading.casefold() == title.casefold()]
+            if len(matches) != 1:
+                err(f"{source} L{lineno}: expected one MBF heading '{title}', found {matches}")
+            else:
+                expected.append(matches[0])
+        if len(expected) != len(headings):
             continue
         # Parse the whole destination. Allow one Blueprint pointer and a
         # non-numeric note, but never silently drop an extra "Cat 49" suffix.
         parts = [piece.strip() for piece in target.split("+")]
         pointers = [part for part in parts if re.fullmatch(
-            r"(?:Blueprint|NS) Part [IVXLC]+(?: \(Sec [0-9]+\))?", part)]
+            r"(?:Blueprint|NS) Part [IVXLC]+(?: \(Sec [0-9]+(?:-[0-9]+)?\))?", part)]
         refs = [part for part in parts if part not in pointers]
-        ref = re.fullmatch(r"MBF Category (\d+[A-Z]?)(?: \([^()\d]+\))?", refs[0]) if len(refs) == 1 else None
-        if len(pointers) > 1 or not ref or ref.group(1) != expected[0]:
-            err(f"{source} L{lineno}: '{intent}' must resolve to '{title}' "
-                f"(MBF Category {expected[0]}), got '{target}'")
+        destination = "MBF Category " + ", ".join(expected)
+        pattern = re.escape(destination) + r"(?: \([^()\d]+\))?"
+        if len(pointers) > 1 or len(refs) != 1 or not re.fullmatch(pattern, refs[0]):
+            err(f"{source} L{lineno}: '{intent}' must resolve to {', '.join(headings)} "
+                f"({destination}), got '{target}'")
 
 
 def bridge_features(lines):
@@ -276,13 +291,12 @@ def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
     if len(router_rows) != 16:
         err(f"NBB_CORE.md: expected 16 Mini-Router rows, found {len(router_rows)}")
 
-    check_feature_routes("NBB_CORE.md", router_rows, mbf_cats, FEATURE_TITLES)
+    check_feature_routes("NBB_CORE.md", router_rows, mbf_cats, CORE_TITLES)
 
     # Domain keyword checks for other Mini-Router rows
     domain_checks = [
         ("database", "mbf", {"database", "databases"}),
         ("test", "mbf", {"testing", "qa", "quality"}),
-        ("deploy", "mbf", {"ci", "cd", "pipelines", "monitoring"}),
         ("model", "mbf", {"model", "inference", "serving"}),
         ("human", "ns_part", {"human", "collaboration"}),
     ]
@@ -502,7 +516,6 @@ def check_bridge(nsb_parts, nsb_secs, mbf_tiers, mbf_cats):
         ("vector database", "16", "vector"),
         ("caching solution", "22", "caching"),
         ("handle secrets", "53", "secrets"),
-        ("monitor", "55", "monitoring"),
     ]
     for lineno, line in enumerate(lines, 1):
         low = line.lower()

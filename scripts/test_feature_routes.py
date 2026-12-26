@@ -97,9 +97,39 @@ class FeatureRoutes(unittest.TestCase):
             self.assertEqual(re.findall(ranges, before), re.findall(ranges, after))
         self.assertEqual(self.check(core, bridge, book), "")
         stale = self.check(book=book)
-        for source, titles in (("NBB_CORE.md", checks.FEATURE_TITLES), ("BRIDGE.md", checks.BRIDGE_TITLES)):
-            for label in titles:
+        for source in ("NBB_CORE.md", "BRIDGE.md"):
+            labels = ["add payments", "add authentication", "build rag"]
+            if source == "BRIDGE.md":
+                labels.append("auth provider")
+            for label in labels:
                 self.assertRegex(stale, rf"{re.escape(source)} L[0-9]+: '{label}' must resolve")
+
+    def test_operation_needs_both_targets(self):
+        pair = "MBF Category 43, 55"
+        self.assertEqual(self.core.count(pair), 1)
+        for wrong in ("43", "55", "43, 43", "43, 49", "43, 55, 49", "43 and 55"):
+            with self.subTest(wrong=wrong):
+                broken = self.core.replace(pair, "MBF Category " + wrong)
+                self.assertIn("'deploy / ci-cd / observe' must resolve", self.check(core=broken))
+
+    def test_each_operation_has_its_own_destination(self):
+        for label, destination in (("deploy", "43"), ("set up CI/CD", "43"), ("monitor", "55")):
+            line, = (s for s in self.bridge.splitlines() if f'"How do I {label}?"' in s)
+            for change in ("", line.replace(f"Category {destination}", "Category 49")):
+                with self.subTest(label=label, change=change):
+                    self.assertIn(f"'{label.lower()}'", self.check(bridge=self.bridge.replace(line, change)))
+
+    def test_monitoring_tracks_the_heading(self):
+        # Swap two catalog headings in the fixture. A stale location must fail
+        # in each router even though both category numbers still exist.
+        book = re.sub(r"^(## Category )(54|55)(?=:)",
+                      lambda m: m[1] + ("55" if m[2] == "54" else "54"), self.book, flags=re.M)
+        stale = self.check(book=book)
+        self.assertIn("'deploy / ci-cd / observe' must resolve", stale)
+        self.assertIn("'monitor' must resolve", stale)
+        core = self.core.replace("Category 43, 55", "Category 43, 54")
+        bridge = self.bridge.replace("MBF Category 55", "MBF Category 54")
+        self.assertEqual(self.check(core, bridge, book), "")
 
     def test_provider_alias_must_also_match(self):
         line = next(s for s in self.bridge.splitlines() if '"What auth provider?"' in s)
