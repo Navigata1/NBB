@@ -17,7 +17,9 @@ Verifies:
      - Section 4 (Parts & Tiers At a Glance) and Section 5 (Cross-Reference
        Matrix) titles and Part->Section ownership match actual headings.
      - Payments, authentication and RAG each resolve to a unique expected
-       heading in both the mini-router and the quick decision tree.
+       heading in both routers, including the auth provider question.
+     - Deployment and CI/CD require CI/CD Pipelines. Monitoring requires
+       Monitoring & Observability. The combined mini-router row needs both.
      - The development folder carries the same BRIDGE as the repo root.
   4. Active docs & Claude settings hygiene:
      - NORTH_STAR_BOOTSTRAP.md and QUICK_START.md contain zero stale

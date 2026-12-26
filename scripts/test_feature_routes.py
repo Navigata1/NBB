@@ -80,21 +80,32 @@ class FeatureRoutes(unittest.TestCase):
             with self.subTest(new=new):
                 self.assertIn("expected one 'add payments' route", self.check(bridge=self.bridge.replace(line, new)))
 
-    def test_titles_can_move_through_both_production_checks(self):
-        # Permute existing IDs inside their own ranges. Parse the real heading
-        # format and remap individual references, including cross-reference rows.
-        moved = {"50": "51", "51": "50", "29": "32", "32": "29"}
+    def remap(self, *pairs):
+        """Move individual catalog entries and references in memory. Preserve ranges."""
+        moved = {k: v for a, b in pairs for k, v in ((a, b), (b, a))}
+        ref = re.compile(r"\bMBF (?:Cat(?:egory)? )?(\d+[A-Z]?(?:[,/] *\d+[A-Z]?)*)\b(?!-)")
+        ranges = re.compile(r"\bMBF (?:Cat(?:s|egory|egories)? )?\d+-\d+")
 
-        def swap(match):
-            return match[1] + moved[match[2]]
+        def replace_id(match):
+            return moved.get(match[0], match[0])
 
-        book = re.sub(r"^(## Category )(50|51|29|32)(?=:)", swap, self.book, flags=re.M)
+        def replace_ref(match):
+            ids = re.sub(r"\d+[A-Z]?", replace_id, match[1])
+            return match[0][:-len(match[1])] + ids
+
+        book = re.sub(r"^(## Category )(\d+[A-Z]?)(?=:)",
+                      lambda m: m[1] + moved.get(m[2], m[2]), self.book, flags=re.M)
         self.assertNotEqual(book, self.book)
-        ref = re.compile(r"\b(MBF(?: Category)?\s+)(50|51|29|32)\b(?!\s*-)")
-        core, bridge = (ref.sub(swap, text) for text in (self.core, self.bridge))
-        ranges = r"MBF (?:Categor(?:y|ies) )?\d+-\d+"
+        core, bridge = (ref.sub(replace_ref, text) for text in (self.core, self.bridge))
         for before, after in ((self.core, core), (self.bridge, bridge)):
-            self.assertEqual(re.findall(ranges, before), re.findall(ranges, after))
+            self.assertEqual(ranges.findall(before), ranges.findall(after))
+            self.assertEqual(ref.sub(replace_ref, after), before)
+        return core, bridge, book
+
+    def test_titles_can_move_through_both_production_checks(self):
+        core, bridge, book = self.remap(("50", "51"), ("29", "32"))
+        self.assertIn("MBF 16/32", bridge)
+        self.assertIn("MBF Cat 51 (Clerk)", bridge)
         self.assertEqual(self.check(core, bridge, book), "")
         stale = self.check(book=book)
         for source in ("NBB_CORE.md", "BRIDGE.md"):
@@ -107,7 +118,7 @@ class FeatureRoutes(unittest.TestCase):
     def test_operation_needs_both_targets(self):
         pair = "MBF Category 43, 55"
         self.assertEqual(self.core.count(pair), 1)
-        for wrong in ("43", "55", "43, 43", "43, 49", "43, 55, 49", "43 and 55"):
+        for wrong in ("43", "55", "43, 43", "43, 49", "55, 43", "43, 55, 49", "43 and 55"):
             with self.subTest(wrong=wrong):
                 broken = self.core.replace(pair, "MBF Category " + wrong)
                 self.assertIn("'deploy / ci-cd / observe' must resolve", self.check(core=broken))
@@ -115,21 +126,46 @@ class FeatureRoutes(unittest.TestCase):
     def test_each_operation_has_its_own_destination(self):
         for label, destination in (("deploy", "43"), ("set up CI/CD", "43"), ("monitor", "55")):
             line, = (s for s in self.bridge.splitlines() if f'"How do I {label}?"' in s)
-            for change in ("", line.replace(f"Category {destination}", "Category 49")):
+            opposite = "55" if destination == "43" else "43"
+            for wrong in ("", "49", opposite, "43, 55", "55, 43"):
+                change = line.replace(f"Category {destination}", f"Category {wrong}") if wrong else ""
                 with self.subTest(label=label, change=change):
                     self.assertIn(f"'{label.lower()}'", self.check(bridge=self.bridge.replace(line, change)))
 
-    def test_monitoring_tracks_the_heading(self):
-        # Swap two catalog headings in the fixture. A stale location must fail
-        # in each router even though both category numbers still exist.
-        book = re.sub(r"^(## Category )(54|55)(?=:)",
-                      lambda m: m[1] + ("55" if m[2] == "54" else "54"), self.book, flags=re.M)
-        stale = self.check(book=book)
-        self.assertIn("'deploy / ci-cd / observe' must resolve", stale)
-        self.assertIn("'monitor' must resolve", stale)
-        core = self.core.replace("Category 43, 55", "Category 43, 54")
-        bridge = self.bridge.replace("MBF Category 55", "MBF Category 54")
-        self.assertEqual(self.check(core, bridge, book), "")
+    def test_operation_titles_move_independently_and_together(self):
+        pipelines, monitoring = ("43", "45"), ("55", "54")
+        for pairs in ((pipelines,), (monitoring,), (pipelines, monitoring)):
+            with self.subTest(pairs=pairs):
+                core, bridge, book = self.remap(*pairs)
+                ci = "45" if pipelines in pairs else "43"
+                obs = "54" if monitoring in pairs else "55"
+                self.assertIn(f"MBF Category {ci}, {obs} |", core)
+                for part in (f"MBF {ci}: CI/CD Pipelines", f"MBF {obs}: Monitoring & Observability",
+                             f"MBF {ci}, {obs}: Deployment & Alerting", f"MBF 28/{obs}",
+                             f"MBF Cat {ci} (GitHub Actions)", f"MBF Cat {obs} (Sentry",
+                             f"MBF {ci} | Who promotes", f"W17 | MBF {obs} |"):
+                    self.assertIn(part, bridge)
+                self.assertEqual(self.check(core, bridge, book), "")
+                old_core = self.check(self.core, bridge, book)
+                self.assertIn("'deploy / ci-cd / observe' must resolve", old_core)
+                old_bridge = self.check(core, self.bridge, book)
+                for intent, pair in (("deploy", pipelines), ("set up ci/cd", pipelines),
+                                     ("monitor", monitoring)):
+                    self.assertEqual(f"'{intent}' must resolve" in old_bridge, pair in pairs)
+
+    def test_extra_category_fails_in_every_selected_row(self):
+        for source, rows, labels, text in (
+            ("core", [(n, s.split("|")[1], "") for n, s in enumerate(self.core.splitlines(), 1)
+                      if s.startswith("|")], checks.CORE_TITLES, self.core),
+            ("bridge", checks.bridge_features(self.bridge.splitlines()), checks.BRIDGE_TITLES, self.bridge),
+        ):
+            for label in labels:
+                with self.subTest(source=source, label=label):
+                    n, = (n for n, name, _ in rows if name.strip().casefold() == label)
+                    lines = text.splitlines()
+                    lines[n-1] = lines[n-1].rstrip(" |") + " + Cat 49" + (" |" if source == "core" else "")
+                    errors = self.check(**{source: "\n".join(lines)})
+                    self.assertIn(f"'{label}' must resolve", errors)
 
     def test_provider_alias_must_also_match(self):
         line = next(s for s in self.bridge.splitlines() if '"What auth provider?"' in s)

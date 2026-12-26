@@ -123,7 +123,10 @@ the matching row in both the mini-router and the BRIDGE quick decision tree.
 Resolve the category against its current MBF heading. For payments,
 authentication and RAG, `python3 scripts/check_cross_refs.py` requires
 one destination with the intended title in each source. The separate BRIDGE
-auth provider question shares the authentication title. The regression suite
+auth provider question shares the authentication title. In BRIDGE, deployment
+and CI/CD both lead to CI/CD Pipelines. Monitoring leads to Monitoring &
+Observability. The mini-router combines these requests in one row. It must
+keep both destinations, even if their numbers change. The regression suite
 is `python3 scripts/test_feature_routes.py`.
 
 A handoff can be four lines, using paths relative to the project.
