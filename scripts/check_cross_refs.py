@@ -16,8 +16,8 @@ Verifies:
        resolves to an existing heading or `.claude/skills/<name>/SKILL.md`.
      - Section 4 (Parts & Tiers At a Glance) and Section 5 (Cross-Reference
        Matrix) titles and Part->Section ownership match actual headings.
-     - Key routing rows (e.g. `add payments` -> Category 51 Payments & Billing)
-       match the target heading domain.
+     - Payments, authentication and RAG each resolve to a unique expected
+       heading in both the mini-router and the quick decision tree.
   4. Active docs & Claude settings hygiene:
      - NORTH_STAR_BOOTSTRAP.md and QUICK_START.md contain zero stale
        `NorthStarBuild_5.0` / `NorthStarBuild_6.0` URLs and zero
@@ -207,6 +207,49 @@ def expand_num_expr(expr):
     return ids
 
 
+# These feature requests have a single intended catalog destination. A valid
+# category number alone cannot distinguish billing from an unrelated dashboard.
+FEATURE_TITLES = {
+    "add payments": "Payments & Billing",
+    "add authentication": "Authentication & Identity",
+    "build rag": "Agentic RAG Systems",
+}
+BRIDGE_TITLES = {**FEATURE_TITLES, "auth provider": FEATURE_TITLES["add authentication"]}
+
+
+def check_feature_routes(source, rows, mbf_cats, titles):
+    for intent, title in titles.items():
+        targets = [(n, t) for n, label, t in rows if label.strip().casefold() == intent]
+        if len(targets) != 1:
+            err(f"{source}: expected one '{intent}' route, found {len(targets)}")
+            continue
+        lineno, target = targets[0]
+        expected = [cid for cid, (_, heading, _) in mbf_cats.items()
+                    if heading.casefold() == title.casefold()]
+        if len(expected) != 1:
+            err(f"{source} L{lineno}: expected one MBF heading '{title}', found {expected}")
+            continue
+        # One category, optionally accompanied by a Blueprint pointer or note.
+        refs = [part.strip() for part in target.split("+") if "MBF" in part]
+        ref = re.fullmatch(r"MBF\s+Category\s+(\d+[A-Z]?)(?:\s+\([^()]*\))?", refs[0]) if len(refs) == 1 else None
+        if not ref or ref.group(1) != expected[0] or target.count("MBF") != 1:
+            err(f"{source} L{lineno}: '{intent}' must resolve to '{title}' "
+                f"(MBF Category {expected[0]}), got '{target}'")
+
+
+def bridge_features(lines):
+    rows = []
+    in_tree = False
+    for lineno, line in enumerate(lines, 1):
+        if line.startswith("# SECTION "):
+            in_tree = line.startswith("# SECTION 3:")
+        if in_tree:
+            match = re.search(r'"(?:How do I |What )([^"]+)\?"\s*→\s*(.+)$', line)
+            if match:
+                rows.append((lineno, *match.groups()))
+    return rows
+
+
 def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
     with open(CORE_PATH, encoding="utf-8") as f:
         lines = f.read().splitlines()
@@ -227,12 +270,11 @@ def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
     if len(router_rows) != 16:
         err(f"NBB_CORE.md: expected 16 Mini-Router rows, found {len(router_rows)}")
 
-    # Domain keyword checks for critical Mini-Router rows
+    check_feature_routes("NBB_CORE.md", router_rows, mbf_cats, FEATURE_TITLES)
+
+    # Domain keyword checks for other Mini-Router rows
     domain_checks = [
-        ("payment", "mbf", {"payment", "billing"}),
         ("database", "mbf", {"database", "databases"}),
-        ("authentication", "mbf", {"authentication", "identity"}),
-        ("rag", "mbf", {"rag"}),
         ("test", "mbf", {"testing", "qa", "quality"}),
         ("deploy", "mbf", {"ci", "cd", "pipelines", "monitoring"}),
         ("model", "mbf", {"model", "inference", "serving"}),
@@ -301,6 +343,8 @@ def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
 def check_bridge(nsb_parts, nsb_secs, mbf_tiers, mbf_cats):
     with open(BRIDGE_PATH, encoding="utf-8") as f:
         lines = f.read().splitlines()
+
+    check_feature_routes("BRIDGE.md", bridge_features(lines), mbf_cats, BRIDGE_TITLES)
 
     # 1. Validate every NS Part, NS Section, MBF Tier, MBF Category reference in BRIDGE.md
     for lineno, line in enumerate(lines, 1):
@@ -435,11 +479,9 @@ def check_bridge(nsb_parts, nsb_secs, mbf_tiers, mbf_cats):
                             f"BRIDGE.md L{lineno}: MBF {cid} labeled '{label}' contradicts actual title '{actual}'"
                         )
 
-    # 4. Critical Quick Decision Tree semantic checks
+    # 4. Remaining Quick Decision Tree checks. BRIDGE_TITLES resolves feature IDs above.
     qdt_checks = [
-        ("add payments", "51", "payments"),
         ("backend framework", "8", "backend"),
-        ("auth provider", "50", "authentication"),
         ("vector database", "16", "vector"),
         ("caching solution", "22", "caching"),
         ("handle secrets", "53", "secrets"),
