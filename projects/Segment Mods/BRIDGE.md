@@ -19,7 +19,7 @@
 │  │       (HOW to build)        (Navigation)      (WHAT to build with)  │    │
 │  └─────────────────────────────────────────────────────────────────────┘    │
 │                                                                              │
-│  LICENSE: CC BY-NC-SA 4.0                                                   │
+│  LICENSE: CC BY-NC-SA 4.0 (narrative docs) | MIT LICENSE-CORE (core/scripts) │
 │  For commercial licensing: See repository for contact information           │
 │                                                                              │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -64,8 +64,8 @@ BRIDGE.md is the **navigation layer** between the two core framework documents. 
 
 | Document | Provides | Size | When to Reference |
 |----------|----------|------|-------------------|
-| **North Star Blueprint v6.5** | HOW to build | ~910KB | Methodology, process, quality gates |
-| **Master Build Framework v2.5** | WHAT to build with | ~158KB | Technology selection, tool matrices |
+| **North Star Blueprint v6.5** | HOW to build | ~1.0MB | Methodology, process, quality gates |
+| **Master Build Framework v2.5** | WHAT to build with | ~227KB | Technology selection, tool matrices |
 
 **Rule:** Reference on demand. Never load both fully into context simultaneously.
 
@@ -85,7 +85,7 @@ START A PROJECT
 CHOOSE TECHNOLOGY
 ├─ "What database should I use?"        → MBF Category 15-17
 ├─ "What frontend framework?"           → MBF Category 1-2
-├─ "What backend framework?"            → MBF Category 7-8
+├─ "What backend framework?"            → MBF Category 8
 ├─ "What AI/LLM provider?"              → MBF Category 33 + NS Section 13
 ├─ "What vector database?"              → MBF Category 16
 ├─ "What model registry?"               → MBF Category 32-33 (MLflow, Vertex)  ← v2.0
@@ -97,7 +97,7 @@ BUILD FEATURES
 ├─ "How do I design the UI?"            → NS Part VII (Design System)
 ├─ "How do I add authentication?"       → NS Part X + MBF Category 50
 ├─ "How do I build an API?"             → NS Section 41 + MBF Category 8
-└─ "How do I add payments?"             → MBF Category 49
+└─ "How do I add payments?"             → MBF Category 51
 
 WORK WITH AI/AGENTS
 ├─ "How do I build RAG?"                → MBF Category 29 + NS Part IV
@@ -107,7 +107,7 @@ WORK WITH AI/AGENTS
 ├─ "How do I manage prompts?"           → MBF Category 44B (PromptOps)      ← v2.0
 ├─ "How do I manage long contexts?"     → NS Section 19B (RLM Patterns)     ← v2.0
 ├─ "How do I design agent memory?"      → NS Section 20 + MBF 31E (Memory)  ← v2.0
-├─ "How do I compress context?"         → NS Section 20.5 + MBF 34          ← v2.0
+├─ "How do I compress context?"         → NS Section 16 + NS Section 12.9 + MBF 34 ← v2.5
 └─ "How do I prevent runaway loops?"    → NS Section 19B (Confidence Cal.)  ← v2.0
 
 HUMAN-AI COLLABORATION                                                        ← v2.0
@@ -193,18 +193,18 @@ SELF-IMPROVEMENT / CONTINUOUS LEARNING
 │  STRUCTURE: 14 Parts, ~65 Sections                                          │
 │                                                                              │
 │  Part I     → Foundation & Philosophy                                       │
-│  Part II    → Project Classification & Tiers                                │
-│  Part III   → Context & Memory Architecture                                 │
-│  Part IV    → Orchestration & Control Flow                                  │
-│  Part V     → Agent Composition & Multi-Agent                               │
-│  Part VI    → Tool Integration & MCP                                        │
-│  Part VII   → Design System & UI/UX                                         │
+│  Part II    → Primitive Execution Framework                                 │
+│  Part III   → Documentation & Workflow                                      │
+│  Part IV    → AI Orchestration & Intelligence                               │
+│  Part V     → Agent Composition & Orchestration                             │
+│  Part VI    → MCP & Tool Orchestration                                      │
+│  Part VII   → Design Mastery System                                         │
 │  Part VIII  → Code Architecture & Patterns                                  │
-│  Part IX    → Testing & Verification                                        │
+│  Part IX    → Testing & Verification Framework                              │
 │  Part X     → Security & Authentication                                     │
 │  Part XI    → DevOps & Deployment                                           │
-│  Part XII   → Operational Excellence                                        │
-│  Part XIII  → Special Domains                                               │
+│  Part XII   → Future-Proofing & Evolution                                   │
+│  Part XIII  → Quick Reference & Indexes                                     │
 │  Part XIV   → Human-Agent Collaboration                                     │
 │                                                                              │
 │  FOCUS: Methodology, process, quality gates, decision frameworks            │
@@ -215,17 +215,17 @@ SELF-IMPROVEMENT / CONTINUOUS LEARNING
 │                    MASTER BUILD FRAMEWORK v2.5                               │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  STRUCTURE: 9 Tiers, 60+ Categories                                         │
+│  STRUCTURE: 8 Tiers, 62 Categories (+ Sub-Categories 31B-31E, 44A-44B)     │
 │                                                                              │
-│  Tier 1 (1-6)    → Frontend & UI                                           │
-│  Tier 2 (7-14)   → Backend & Infrastructure                                │
-│  Tier 3 (15-22)  → Data & Storage                                          │
-│  Tier 4 (23-28)  → Integration & Processing                                │
-│  Tier 5 (29-35)  → AI & Machine Learning                                   │
+│  Tier 1 (1-7)    → Build Targets                                           │
+│  Tier 2 (8-14)   → Compute & Infrastructure (+ Cat 58)                     │
+│  Tier 3 (15-21)  → Data & Persistence                                      │
+│  Tier 4 (22-28)  → AI & Agent Systems                                      │
+│  Tier 5 (29-35)  → AI Systems (Continued) (+ Cat 57, 59, 62)               │
 │  Tier 6 (36-42)  → Content Generation                                      │
-│  Tier 7 (43-49)  → Operations & Business                                   │
-│  Tier 8 (50-56)  → Security & Compliance                                   │
-│  Tier 9 (57-62)  → Specialized & Niche                                     │
+│  Tier 7 (43-49)  → Automation & DevOps (+ Cat 44A, 44B)                    │
+│  Tier 8 (50-56)  → Security & Foundation (+ Cat 61)                        │
+│  Appendix        → Agent Extensions (Cat 31B-31E, 60)                      │
 │                                                                              │
 │  NEW in v2.0:                                                               │
 │  • Category 44A → Kanban & Visual Task Management (HITL)                   │
@@ -262,24 +262,27 @@ NS Part I (Foundation)                ←→  MBF Overview
 ### AI & Agents
 
 ```
-NS Part III (Context/Memory)          ←→  MBF Tier 5 (AI/ML)
-├─ NS Section 13: Model Intelligence  ←→  MBF 33: Model Providers
-├─ NS Section 14: Prompt Engineering  ←→  MBF 34: Prompt Tools
-├─ NS Section 15: Tool Schemas        ←→  MBF 31: Tool Frameworks
-├─ NS Section 16: Context Engineering ←→  MBF 29: RAG Systems
+NS Part IV (AI Orchestration)         ←→  MBF Tier 5 (AI Systems)
+├─ NS Section 13: Model Intelligence  ←→  MBF 33: Model Serving & Inference
+├─ NS Section 14: Core 4 Primitives   ←→  MBF 34: LLM Routing & Orchestration
+├─ NS Section 15: Tool Hierarchy      ←→  MBF 31: MCPs & Tool Registries
+├─ NS Section 16: Context Engineering ←→  MBF 29: Agentic RAG Systems
 ├─ NS Section 17: Confidence          ←→  MBF 44A: Kanban (routing)      ← v2.0
-├─ NS Section 19B: RLM Patterns       ←→  MBF 31, 44A (context mgmt)     ← v2.0
-└─ NS Section 20: Memory Architecture ←→  MBF 31E: Memory Systems
+├─ NS Section 18: Autonomy Dial       ←→  MBF 35: AI Safety & Guardrails
+├─ NS Section 19: Multi-Model         ←→  MBF 33: Model Serving & Inference
+└─ NS Section 19B: RLM Patterns       ←→  MBF 31, 44A (context mgmt)     ← v2.0
 
-NS Part IV (Orchestration)            ←→  MBF Tier 5 + Tier 7
-├─ NS Section 21: Control Flow        ←→  MBF 30: Agent Frameworks
-├─ NS Section 22: Error Handling      ←→  MBF 30: Error patterns
-└─ NS Section 23: State Management    ←→  MBF 44: Workflow Orchestration
+NS Part V (Agent Composition)         ←→  MBF Tier 5 + Tier 7
+├─ NS Section 20: Memory Architecture ←→  MBF 31E: Memory Architecture
+├─ NS Section 21: Skills & Sub-Agents ←→  MBF 30: Autonomous Agents
+├─ NS Section 22: Recursive Verify    ←→  MBF 30: Error & verification patterns
+└─ NS Section 23: Agent Handoffs      ←→  MBF 44: Workflow Orchestration
 
-NS Part V (Agent Composition)         ←→  MBF Categories 29-35
-├─ NS Section 24: MCP Integration     ←→  MBF 31: MCP Tools
-├─ NS Section 25: Multi-Agent         ←→  MBF 30: Multi-agent frameworks
-└─ NS Section 26: Agent Patterns      ←→  MBF 30-31: Implementation
+NS Part VI (MCP & Tool Orchestration) ←→  MBF Categories 29-35
+├─ NS Section 24: MCP Power Tools     ←→  MBF 31: MCPs & Tool Registries
+├─ NS Section 25: MCP-First Arch.     ←→  MBF 31: MCP implementation
+├─ NS Section 26: Voice-Native        ←→  MBF 47: Conversational & Voice
+└─ NS Section 27: IDE Routing         ←→  MBF 58: AI-Native IDEs & Coding Agents
 ```
 
 ### Workflow & Human-AI Collaboration (v2.0)
@@ -318,7 +321,7 @@ Category 62 | Memory Infrastructure            | MBF_PART_2_DATA_AI
 ### Data & Storage
 
 ```
-NS Part III (Context)                 ←→  MBF Tier 3 (Data)
+NS Part IV-V (Context & Memory)       ←→  MBF Tier 3 (Data & Persistence)
 ├─ NS Section 16: Context Engineering ←→  MBF 15-17: Databases
 ├─ NS Section 20: Memory              ←→  MBF 16: Vector DBs
 └─ NS Section 38: Tech Selection      ←→  MBF 15-22: All data categories
@@ -333,12 +336,11 @@ DATA OPERATIONS (v2.0 Enhanced)
 ### Frontend & Design
 
 ```
-NS Part VII (Design System)           ←→  MBF Tier 1 (Frontend)
-├─ NS Section 27: Visual Language     ←→  MBF 3: CSS Frameworks
-├─ NS Section 28: Component Systems   ←→  MBF 5: Component Libraries
-├─ NS Section 29: Interaction         ←→  MBF 4: Animation (GSAP, Framer)
-├─ NS Section 30: Animation Specs     ←→  MBF 4: Animation libraries
-└─ NS Section 35: Accessibility       ←→  MBF 56: Compliance (a11y)
+NS Part VII (Design Mastery System)   ←→  MBF Tier 1 (Build Targets)
+├─ NS Section 28: Design Philosophy   ←→  MBF 1: Web Applications (Full-Stack)
+├─ NS Section 29: Animation Pyramid   ←→  MBF 4: Websites & Landing Pages
+├─ NS Section 30: Animation Specs     ←→  MBF 5: Generative & Immersive Web
+└─ NS Section 35: Accessibility       ←→  MBF 56: Compliance & Legal (a11y)
 ```
 
 ### Testing & Quality
@@ -371,16 +373,24 @@ AI SAFETY (v2.0 Enhanced)
 (AI Guardrails)                       ←→  MBF 35: Guardrails deep dive
 (Input/Output validation)             ←→  MBF 35: NeMo, Guardrails AI
 (Adversarial defense)                 ←→  MBF 35: Prompt injection prevention
+(Blast Radius Classification)         ←→  NS 14.6.1: Severity-aware approvals
+(Destructive Command Interception)    ←→  MBF 35: Execution rails hard stops
 ```
 
 ### DevOps & Deployment
 
 ```
-NS Part XI (DevOps)                   ←→  MBF Tier 7 (Operations)
-├─ NS Section 50: CI/CD Philosophy    ←→  MBF 43: CI/CD Pipelines
-├─ NS Section 51: Deployment          ←→  MBF 43: Deployment strategies
+NS Part XI (DevOps & Deployment)      ←→  MBF Tier 7 (Automation & DevOps)
+├─ NS Section 50: CI/CD Pipeline      ←→  MBF 43: CI/CD Pipelines
+├─ NS Section 51: Environment Mgmt    ←→  MBF 43: CI/CD Pipelines
 ├─ NS Section 52: Monitoring          ←→  MBF 55: Monitoring & Observability
-└─ NS Section 53: Incident Response   ←→  MBF 55: Alerting
+└─ NS Section 53: Deployment          ←→  MBF 43, 55: Deployment & Alerting
+
+IaC AGENT SAFETY
+─────────────────────────────────────────────────────────────────────────────
+(IaC Agent Protocol)                  ←→  MBF 13: Agent Interaction Protocol
+(Backup Independence)                 ←→  MBF 13: Backup Independence Principle
+(Environment Isolation)               ←→  MBF 13: Environment Isolation Principle
 ```
 
 ---
@@ -445,6 +455,8 @@ STEP 4: Skills & Tools
 
 STEP 5: Safety & Deployment
 ├─ Implement: Guardrails using MBF Category 35
+├─ Classify: Blast radius before any Tier 3+ operation
+├─ Block: Hard-stop commands via HARD_STOPS.md
 ├─ Set: Autonomy level using NS Section 18
 ├─ Calibrate: Confidence thresholds using NS Section 17
 ├─ Add: HITL checkpoints using MBF Category 44A             ← v2.0
@@ -571,8 +583,8 @@ Use this when you want **high precision routing** and consistent **Ask-User-Ques
 | W09 | MBF 28/55 | MBF 46 | Ground truth source? drift type? alerting channel? retrain trigger? |
 | W10 | MBF 32/33 | MBF 43 | Who promotes models? staging vs prod? rollback method? signing? |
 | W11 | MBF 22 + MBF 34 | MBF 55 | What to cache (embeddings/prompt/results)? TTL? invalidation rules? |
-| W12 | MBF 30/35 + NS Part III | NS 22 | Which tools? pre/post hook behavior? retries? non-blocking hooks? |
-| W13 | NS 20.5 + MBF 34 | NS 19B | Token budget? must-keep context? compression strategy? retrieval plan? |
+| W12 | MBF 30/35 + NS Part V | NS 22, 49.5 | Which tools? pre/post hook behavior? retries? non-blocking hooks? |
+| W13 | NS 16 + NS 12.9 + MBF 34 | NS 19B | Token budget? must-keep context? compression strategy? retrieval plan? |
 | W14 | Bootstrap 0–3 | GLOBAL_IDE_RULES | Team conventions? repo standard? approval policy? default autonomy? |
 | W15 | NS Part VIII + MBF 8 | MBF 50 | REST vs GraphQL? auth method? rate limits? error handling? |
 | W16 | NS Part XI + MBF 43 | MBF 46 | Target platform? deploy frequency? test gates? secrets strategy? |
@@ -601,8 +613,8 @@ PHASE 1: FOUNDATION
 ├─ Bootstrap: NS Section 0 → Generate claude.md
 ├─ Tier: "Sky" (Production-bound SaaS)
 ├─ Core stack selection:
-│   ├─ Frontend: MBF Cat 1 (Next.js) + Cat 3 (Tailwind)
-│   ├─ Backend: MBF Cat 7 (Node.js/tRPC)
+│   ├─ Frontend: MBF Cat 1 (Next.js / Tailwind)
+│   ├─ Backend: MBF Cat 8 (Node.js/tRPC)
 │   ├─ Database: MBF Cat 15 (PostgreSQL) + Cat 16 (Pinecone)
 │   └─ Auth: MBF Cat 50 (Clerk)
 
@@ -683,7 +695,7 @@ PHASE 3: SAFETY & MONITORING
 │  4. Specific NS/MBF sections (on demand)                                    │
 │                                                                              │
 │  ANTI-PATTERN:                                                               │
-│  ✗ Loading NS v6.1 + MBF v2.5 + Bootstrap simultaneously                   │
+│  ✗ Loading NS v6.5 + MBF v2.5 + Bootstrap simultaneously                   │
 │  ✗ Reading entire framework before starting work                            │
 │  ✗ Keeping unused sections in context                                       │
 │                                                                              │
@@ -699,7 +711,7 @@ PHASE 3: SAFETY & MONITORING
 | Template | Location | Purpose |
 |----------|----------|---------|
 | **claude.md** | NS Section 0.2 | Project intelligence file |
-| **handoff.md** | NS Section 0.3 | Session handoff format |
+| **handoff.md** | NS Section 0.6 | Session handoff format |
 | **skill-manifest.json** | MBF 31B | Agent skill packaging |
 | **adr.md** | NS Part VIII | Architecture decision record |
 
@@ -710,7 +722,7 @@ STARTING A PROJECT
 └─ Generate: claude.md from NS Section 0.2 template
 
 PAUSING WORK
-└─ Create: handoff.md using NS Section 0.3 format
+└─ Create: handoff.md using NS Section 0.6 format
 
 DEFINING AGENT SKILLS
 └─ Create: skill-manifest.json using MBF 31B schema
@@ -729,7 +741,7 @@ MAKING ARCHITECTURE DECISIONS
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  BRIDGE.md                                                                   │
-│  Version: 1.2                                                                │
+│  Version: 1.5                                                                │
 │  Updated: March 2026                                                         │
 │                                                                              │
 │  COMPATIBLE WITH:                                                            │
@@ -738,7 +750,7 @@ MAKING ARCHITECTURE DECISIONS
 │  • North Star Bootstrap v1.5                                                │
 │                                                                              │
 │  CHANGELOG:                                                                  │
-│  v1.2 (March 2026)                                                          │
+│  v1.5 (March 2026)                                                          │
 │    • ENH-005: Added 6 new decision tree branches (async, spec-driven,       │
 │      multi-agent, tooling, self-improvement)                                │
 │    • ENH-006: Added MBF routing for new categories 57–62                    │
@@ -830,7 +842,7 @@ NORTH STAR vs ALTERNATIVES
 □ Contributing guidelines written
 □ Discord/community link active
 □ Analytics tracking (stars, forks, clones)
-□ License clearly stated (CC BY-NC-SA 4.0)
+□ License clearly stated (MIT LICENSE-CORE for core/scripts; CC BY-NC-SA 4.0 for books)
 □ Commercial licensing path documented
 ```
 

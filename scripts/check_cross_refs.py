@@ -16,8 +16,11 @@ Verifies:
        resolves to an existing heading or `.claude/skills/<name>/SKILL.md`.
      - Section 4 (Parts & Tiers At a Glance) and Section 5 (Cross-Reference
        Matrix) titles and Part->Section ownership match actual headings.
-     - Key routing rows (e.g. `add payments` -> Category 51 Payments & Billing)
-       match the target heading domain.
+     - Payments, authentication and RAG each resolve to a unique expected
+       heading in both routers, including the auth provider question.
+     - Deployment and CI/CD require CI/CD Pipelines. Monitoring requires
+       Monitoring & Observability. The combined mini-router row needs both.
+     - The development folder carries the same BRIDGE as the repo root.
   4. Active docs & Claude settings hygiene:
      - NORTH_STAR_BOOTSTRAP.md and QUICK_START.md contain zero stale
        `NorthStarBuild_5.0` / `NorthStarBuild_6.0` URLs and zero
@@ -39,6 +42,7 @@ NSB_PATH = os.path.join(REPO, "north-star-blueprint", "NORTH_STAR_BLUEPRINT_v6.5
 MBF_PATH = os.path.join(REPO, "master-build-framework", "MASTER_BUILD_FRAMEWORK_v2.5.md")
 CORE_PATH = os.path.join(REPO, "bootstrap", "NBB_CORE.md")
 BRIDGE_PATH = os.path.join(REPO, "BRIDGE.md")
+BRIDGE_COPY = os.path.join(REPO, "projects", "Segment Mods", "BRIDGE.md")
 BOOTSTRAP_PATH = os.path.join(REPO, "NORTH_STAR_BOOTSTRAP.md")
 QUICKSTART_PATH = os.path.join(REPO, "QUICK_START.md")
 
@@ -207,6 +211,68 @@ def expand_num_expr(expr):
     return ids
 
 
+# Match the complete list of destinations by title. A valid ID can name an
+# unrelated category, and a compound request can lose one of its targets.
+FEATURE_TITLES = {
+    "add payments": ("Payments & Billing",),
+    "add authentication": ("Authentication & Identity",),
+    "build rag": ("Agentic RAG Systems",),
+}
+PIPELINES = "CI/CD Pipelines"
+MONITORING = "Monitoring & Observability"
+CORE_TITLES = {**FEATURE_TITLES, "deploy / ci-cd / observe": (PIPELINES, MONITORING)}
+BRIDGE_TITLES = {
+    **FEATURE_TITLES,
+    "auth provider": FEATURE_TITLES["add authentication"],
+    "deploy": (PIPELINES,),
+    "set up ci/cd": (PIPELINES,),
+    "monitor": (MONITORING,),
+}
+
+
+def check_feature_routes(source, rows, mbf_cats, titles):
+    for intent, headings in titles.items():
+        targets = [(n, t) for n, label, t in rows if label.strip().casefold() == intent]
+        if len(targets) != 1:
+            err(f"{source}: expected one '{intent}' route, found {len(targets)}")
+            continue
+        lineno, target = targets[0]
+        expected = []
+        for title in headings:
+            matches = [cid for cid, (_, heading, _) in mbf_cats.items()
+                       if heading.casefold() == title.casefold()]
+            if len(matches) != 1:
+                err(f"{source} L{lineno}: expected one MBF heading '{title}', found {matches}")
+            else:
+                expected.append(matches[0])
+        if len(expected) != len(headings):
+            continue
+        # Parse the whole destination. Allow one Blueprint pointer and a
+        # non-numeric note, but never silently drop an extra "Cat 49" suffix.
+        parts = [piece.strip() for piece in target.split("+")]
+        pointers = [part for part in parts if re.fullmatch(
+            r"(?:Blueprint|NS) Part [IVXLC]+(?: \(Sec [0-9]+(?:-[0-9]+)?\))?", part)]
+        refs = [part for part in parts if part not in pointers]
+        destination = "MBF Category " + ", ".join(expected)
+        pattern = re.escape(destination) + r"(?: \([^()\d]+\))?"
+        if len(pointers) > 1 or len(refs) != 1 or not re.fullmatch(pattern, refs[0]):
+            err(f"{source} L{lineno}: '{intent}' must resolve to {', '.join(headings)} "
+                f"({destination}), got '{target}'")
+
+
+def bridge_features(lines):
+    rows = []
+    in_tree = False
+    for lineno, line in enumerate(lines, 1):
+        if line.startswith("# SECTION "):
+            in_tree = line.startswith("# SECTION 3:")
+        if in_tree:
+            match = re.search(r'"(?:How do I |What )([^"]+)\?"\s*→\s*(.*)$', line)
+            if match:
+                rows.append((lineno, *match.groups()))
+    return rows
+
+
 def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
     with open(CORE_PATH, encoding="utf-8") as f:
         lines = f.read().splitlines()
@@ -222,19 +288,17 @@ def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
         if in_router and line.startswith("|") and not line.startswith("| I need") and not line.startswith("|---"):
             cols = [c.strip() for c in line.strip("|").split("|")]
             if len(cols) >= 2:
-                router_rows.append((lineno, cols[0], cols[1]))
+                router_rows.append((lineno, cols[0], "|".join(cols[1:])))
 
     if len(router_rows) != 16:
         err(f"NBB_CORE.md: expected 16 Mini-Router rows, found {len(router_rows)}")
 
-    # Domain keyword checks for critical Mini-Router rows
+    check_feature_routes("NBB_CORE.md", router_rows, mbf_cats, CORE_TITLES)
+
+    # Domain keyword checks for other Mini-Router rows
     domain_checks = [
-        ("payment", "mbf", {"payment", "billing"}),
         ("database", "mbf", {"database", "databases"}),
-        ("authentication", "mbf", {"authentication", "identity"}),
-        ("rag", "mbf", {"rag"}),
         ("test", "mbf", {"testing", "qa", "quality"}),
-        ("deploy", "mbf", {"ci", "cd", "pipelines", "monitoring"}),
         ("model", "mbf", {"model", "inference", "serving"}),
         ("human", "ns_part", {"human", "collaboration"}),
     ]
@@ -298,9 +362,22 @@ def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
                         )
 
 
+def check_bridge_copy():
+    """A second usable navigation file must carry the same routing decisions."""
+    try:
+        with open(BRIDGE_PATH, encoding="utf-8") as source, open(BRIDGE_COPY, encoding="utf-8") as copy:
+            if source.read() != copy.read():
+                err("projects/Segment Mods/BRIDGE.md differs from root BRIDGE.md. "
+                    "Review local edits and refresh the development copy.")
+    except (OSError, UnicodeError):
+        err("Cannot compare root BRIDGE.md with projects/Segment Mods/BRIDGE.md.")
+
+
 def check_bridge(nsb_parts, nsb_secs, mbf_tiers, mbf_cats):
     with open(BRIDGE_PATH, encoding="utf-8") as f:
         lines = f.read().splitlines()
+
+    check_feature_routes("BRIDGE.md", bridge_features(lines), mbf_cats, BRIDGE_TITLES)
 
     # 1. Validate every NS Part, NS Section, MBF Tier, MBF Category reference in BRIDGE.md
     for lineno, line in enumerate(lines, 1):
@@ -435,15 +512,12 @@ def check_bridge(nsb_parts, nsb_secs, mbf_tiers, mbf_cats):
                             f"BRIDGE.md L{lineno}: MBF {cid} labeled '{label}' contradicts actual title '{actual}'"
                         )
 
-    # 4. Critical Quick Decision Tree semantic checks
+    # 4. Remaining Quick Decision Tree checks. BRIDGE_TITLES resolves feature IDs above.
     qdt_checks = [
-        ("add payments", "51", "payments"),
         ("backend framework", "8", "backend"),
-        ("auth provider", "50", "authentication"),
         ("vector database", "16", "vector"),
         ("caching solution", "22", "caching"),
         ("handle secrets", "53", "secrets"),
-        ("monitor", "55", "monitoring"),
     ]
     for lineno, line in enumerate(lines, 1):
         low = line.lower()
@@ -494,6 +568,7 @@ def main():
     mbf_tiers, mbf_cats = parse_mbf()
     check_core_mini_router(nsb_parts, nsb_secs, mbf_cats)
     check_bridge(nsb_parts, nsb_secs, mbf_tiers, mbf_cats)
+    check_bridge_copy()
     check_urls_and_settings()
 
     if errors:
@@ -506,7 +581,7 @@ def main():
         f"PASS: cross-references and structure verified "
         f"(NSB: {len(nsb_parts)} Parts / {len(nsb_secs)} unique sections; "
         f"MBF: {len(mbf_tiers)} Tiers / {len(mbf_cats)} unique categories; "
-        f"NBB_CORE 16/16 Mini-Router rows + BRIDGE.md + settings clean)."
+        f"NBB_CORE 16/16 Mini-Router rows + BRIDGE.md and development copy + settings clean)."
     )
     sys.exit(0)
 
