@@ -229,10 +229,14 @@ def check_feature_routes(source, rows, mbf_cats, titles):
         if len(expected) != 1:
             err(f"{source} L{lineno}: expected one MBF heading '{title}', found {expected}")
             continue
-        # One category, optionally accompanied by a Blueprint pointer or note.
-        refs = [part.strip() for part in target.split("+") if "MBF" in part]
-        ref = re.fullmatch(r"MBF\s+Category\s+(\d+[A-Z]?)(?:\s+\([^()]*\))?", refs[0]) if len(refs) == 1 else None
-        if not ref or ref.group(1) != expected[0] or target.count("MBF") != 1:
+        # Parse the whole destination. Allow one Blueprint pointer and a
+        # non-numeric note, but never silently drop an extra "Cat 49" suffix.
+        parts = [piece.strip() for piece in target.split("+")]
+        pointers = [part for part in parts if re.fullmatch(
+            r"(?:Blueprint|NS) Part [IVXLC]+(?: \(Sec [0-9]+\))?", part)]
+        refs = [part for part in parts if part not in pointers]
+        ref = re.fullmatch(r"MBF Category (\d+[A-Z]?)(?: \([^()\d]+\))?", refs[0]) if len(refs) == 1 else None
+        if len(pointers) > 1 or not ref or ref.group(1) != expected[0]:
             err(f"{source} L{lineno}: '{intent}' must resolve to '{title}' "
                 f"(MBF Category {expected[0]}), got '{target}'")
 
@@ -244,7 +248,7 @@ def bridge_features(lines):
         if line.startswith("# SECTION "):
             in_tree = line.startswith("# SECTION 3:")
         if in_tree:
-            match = re.search(r'"(?:How do I |What )([^"]+)\?"\s*→\s*(.+)$', line)
+            match = re.search(r'"(?:How do I |What )([^"]+)\?"\s*→\s*(.*)$', line)
             if match:
                 rows.append((lineno, *match.groups()))
     return rows
@@ -265,7 +269,7 @@ def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
         if in_router and line.startswith("|") and not line.startswith("| I need") and not line.startswith("|---"):
             cols = [c.strip() for c in line.strip("|").split("|")]
             if len(cols) >= 2:
-                router_rows.append((lineno, cols[0], cols[1]))
+                router_rows.append((lineno, cols[0], "|".join(cols[1:])))
 
     if len(router_rows) != 16:
         err(f"NBB_CORE.md: expected 16 Mini-Router rows, found {len(router_rows)}")
