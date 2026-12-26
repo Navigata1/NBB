@@ -18,6 +18,7 @@ Verifies:
        Matrix) titles and Part->Section ownership match actual headings.
      - Payments, authentication and RAG each resolve to a unique expected
        heading in both the mini-router and the quick decision tree.
+     - The development folder carries the same BRIDGE as the repo root.
   4. Active docs & Claude settings hygiene:
      - NORTH_STAR_BOOTSTRAP.md and QUICK_START.md contain zero stale
        `NorthStarBuild_5.0` / `NorthStarBuild_6.0` URLs and zero
@@ -39,6 +40,7 @@ NSB_PATH = os.path.join(REPO, "north-star-blueprint", "NORTH_STAR_BLUEPRINT_v6.5
 MBF_PATH = os.path.join(REPO, "master-build-framework", "MASTER_BUILD_FRAMEWORK_v2.5.md")
 CORE_PATH = os.path.join(REPO, "bootstrap", "NBB_CORE.md")
 BRIDGE_PATH = os.path.join(REPO, "BRIDGE.md")
+BRIDGE_COPY = os.path.join(REPO, "projects", "Segment Mods", "BRIDGE.md")
 BOOTSTRAP_PATH = os.path.join(REPO, "NORTH_STAR_BOOTSTRAP.md")
 QUICKSTART_PATH = os.path.join(REPO, "QUICK_START.md")
 
@@ -344,6 +346,17 @@ def check_core_mini_router(nsb_parts, nsb_secs, mbf_cats):
                         )
 
 
+def check_bridge_copy():
+    """A second usable navigation file must carry the same routing decisions."""
+    try:
+        with open(BRIDGE_PATH, encoding="utf-8") as source, open(BRIDGE_COPY, encoding="utf-8") as copy:
+            if source.read() != copy.read():
+                err("projects/Segment Mods/BRIDGE.md differs from root BRIDGE.md. "
+                    "Review local edits and refresh the development copy.")
+    except (OSError, UnicodeError):
+        err("Cannot compare root BRIDGE.md with projects/Segment Mods/BRIDGE.md.")
+
+
 def check_bridge(nsb_parts, nsb_secs, mbf_tiers, mbf_cats):
     with open(BRIDGE_PATH, encoding="utf-8") as f:
         lines = f.read().splitlines()
@@ -540,6 +553,7 @@ def main():
     mbf_tiers, mbf_cats = parse_mbf()
     check_core_mini_router(nsb_parts, nsb_secs, mbf_cats)
     check_bridge(nsb_parts, nsb_secs, mbf_tiers, mbf_cats)
+    check_bridge_copy()
     check_urls_and_settings()
 
     if errors:
@@ -552,7 +566,7 @@ def main():
         f"PASS: cross-references and structure verified "
         f"(NSB: {len(nsb_parts)} Parts / {len(nsb_secs)} unique sections; "
         f"MBF: {len(mbf_tiers)} Tiers / {len(mbf_cats)} unique categories; "
-        f"NBB_CORE 16/16 Mini-Router rows + BRIDGE.md + settings clean)."
+        f"NBB_CORE 16/16 Mini-Router rows + BRIDGE.md and development copy + settings clean)."
     )
     sys.exit(0)
 

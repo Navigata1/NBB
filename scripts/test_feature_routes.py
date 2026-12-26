@@ -33,6 +33,23 @@ class FeatureRoutes(unittest.TestCase):
     def test_current_pair(self):
         self.assertEqual(self.check(), "")
 
+    def test_development_bridge_matches_and_detects_drift(self):
+        with patch.object(checks, "errors", []):
+            checks.check_bridge_copy()
+            self.assertEqual(checks.errors, [])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mirror = Path(tmp, "bridge.md")
+            stale = self.bridge.replace("MBF Category 51", "MBF Category 49", 1)
+            self.assertNotEqual(stale, self.bridge)
+            for name, data in (("missing", None), ("stale", stale), ("blank", "")):
+                with self.subTest(name=name), patch.object(checks, "BRIDGE_COPY", mirror), \
+                        patch.object(checks, "errors", []):
+                    if data is not None:
+                        mirror.write_text(data, encoding="utf-8")
+                    checks.check_bridge_copy()
+                    self.assertIn("projects/Segment Mods/BRIDGE.md", "\n".join(checks.errors))
+
     def test_real_but_wrong_id_in_either_source(self):
         for source, text in (("core", self.core), ("bridge", self.bridge)):
             for cid, intent in (("51", "add payments"), ("50", "add authentication"), ("29", "build rag")):
